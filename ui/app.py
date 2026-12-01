@@ -302,9 +302,9 @@ def load_agent():
     # Pre-seed data if empty (handles both in-memory fallback and fresh Qdrant deployments)
     if not agent.vector_store.get_all_documents():
         from scripts.ingest_docs import run_ingestion_pipeline
-        run_ingestion_pipeline(str(ROOT_DIR / "data" / "sample_policies"))
-        # Rebuild the agent with fresh data
-        agent = HRPolicyAgent()
+        from src.retrieval.hybrid_retriever import HybridRetriever
+        run_ingestion_pipeline(str(ROOT_DIR / "data" / "sample_policies"), vector_mgr=agent.vector_store)
+        agent.hybrid_retriever = HybridRetriever(agent.vector_store)
     return agent
 
 

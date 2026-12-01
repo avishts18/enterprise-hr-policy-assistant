@@ -59,6 +59,8 @@ class EmbeddingModel:
 class QdrantVectorStoreManager:
     """Enterprise Qdrant Client Wrapper handling Local, Memory, or Cloud deployments."""
 
+    _client_cache: Dict[str, Any] = {}
+
     def __init__(self):
         self.collection_name = settings.QDRANT_COLLECTION_NAME
         self.embedder = EmbeddingModel()
@@ -90,16 +92,32 @@ class QdrantVectorStoreManager:
     def _initialize_client(self) -> Any:
         mode = settings.QDRANT_MODE.lower()
         if mode == "cloud" and settings.QDRANT_URL:
-            print(f"[QDRANT] Connecting to Qdrant Cloud at {settings.QDRANT_URL}")
-            return QdrantClient(url=settings.QDRANT_URL, api_key=settings.QDRANT_API_KEY)
+            cache_key = f"cloud:{settings.QDRANT_URL}"
+            if cache_key not in self._client_cache:
+                print(f"[QDRANT] Connecting to Qdrant Cloud at {settings.QDRANT_URL}")
+                self._client_cache[cache_key] = QdrantClient(url=settings.QDRANT_URL, api_key=settings.QDRANT_API_KEY)
+            return self._client_cache[cache_key]
         elif mode == "memory":
-            print("[QDRANT] Initializing in-memory Qdrant instance")
-            return QdrantClient(":memory:")
+            cache_key = "memory"
+            if cache_key not in self._client_cache:
+                print("[QDRANT] Initializing in-memory Qdrant instance")
+                self._client_cache[cache_key] = QdrantClient(":memory:")
+            return self._client_cache[cache_key]
         else:
-            local_path = settings.QDRANT_LOCAL_PATH
-            os.makedirs(local_path, exist_ok=True)
-            print(f"[QDRANT] Initializing persistent local Qdrant at '{local_path}'")
-            return QdrantClient(path=local_path)
+            local_path = os.path.abspath(settings.QDRANT_LOCAL_PATH)
+            cache_key = f"local:{local_path}"
+            if cache_key not in self._client_cache:
+                os.makedirs(local_path, exist_ok=True)
+                try:
+                    print(f"[QDRANT] Initializing persistent local Qdrant at '{local_path}'")
+                    self._client_cache[cache_key] = QdrantClient(path=local_path)
+                except Exception as e:
+                    print(f"[QDRANT WARNING] Local storage '{local_path}' locked ({e}). Falling back to in-memory Qdrant.")
+                    mem_key = "memory"
+                    if mem_key not in self._client_cache:
+                        self._client_cache[mem_key] = QdrantClient(":memory:")
+                    return self._client_cache[mem_key]
+            return self._client_cache[cache_key]
 
     def _ensure_collection(self):
         """Creates collection if it does not already exist."""

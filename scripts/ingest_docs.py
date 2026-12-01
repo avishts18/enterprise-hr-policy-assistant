@@ -17,7 +17,7 @@ from src.ingestion.vector_store import QdrantVectorStoreManager
 from scripts.generate_sample_docs import generate_sample_documents
 
 
-def run_ingestion_pipeline(docs_dir: str = "./data/sample_policies"):
+def run_ingestion_pipeline(docs_dir: str = "./data/sample_policies", vector_mgr: QdrantVectorStoreManager = None):
     print("=================================================================")
     print("        🚀 HR POLICY ASSISTANT - DATA INGESTION PIPELINE         ")
     print("=================================================================")
@@ -46,7 +46,7 @@ def run_ingestion_pipeline(docs_dir: str = "./data/sample_policies"):
 
     # 3. Vector Storage & Dense Embeddings
     print("\n[PHASE 3] Generating embeddings and upserting into Qdrant...")
-    vector_mgr = QdrantVectorStoreManager()
+    vector_mgr = vector_mgr or QdrantVectorStoreManager()
     indexed_count = vector_mgr.upsert_documents(chunks)
 
     elapsed = round(time.time() - start_time, 2)
