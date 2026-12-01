@@ -303,7 +303,7 @@ def load_agent():
     if not agent.vector_store.get_all_documents():
         from scripts.ingest_docs import run_ingestion_pipeline
         from src.retrieval.hybrid_retriever import HybridRetriever
-        run_ingestion_pipeline(str(ROOT_DIR / "data" / "sample_policies"), vector_mgr=agent.vector_store)
+        run_ingestion_pipeline(str(ROOT_DIR / "data" / "sample_policies"))
         agent.hybrid_retriever = HybridRetriever(agent.vector_store)
     return agent
 
