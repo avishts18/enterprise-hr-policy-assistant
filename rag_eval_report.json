@@ -1,0 +1,50 @@
+{
+  "num_queries": 4,
+  "average_citation_accuracy": 1.0,
+  "average_faithfulness": 0.8,
+  "overall_rag_score": 0.88,
+  "benchmark_results": [
+    {
+      "question": "How many days of annual PTO do employees get and how many can roll over?",
+      "citation_score": 1.0,
+      "faithfulness_score": 1.0,
+      "overall_score": 1.0,
+      "citations_found": [
+        "HR-POL-001_Leave_and_Time_Off_Policy.txt (Page 1, Section 'General')"
+      ],
+      "model_used": "Resilient Heuristic Fallback"
+    },
+    {
+      "question": "What is the policy on taking sick leave for 4 consecutive days?",
+      "citation_score": 1.0,
+      "faithfulness_score": 0.8,
+      "overall_score": 0.88,
+      "citations_found": [
+        "HR-POL-001_Leave_and_Time_Off_Policy.txt (Page 1, Section 'General')",
+        "HR-POL-003_Health_Benefits_and_Wellness.txt (Page 1, Section 'General')"
+      ],
+      "model_used": "Resilient Heuristic Fallback"
+    },
+    {
+      "question": "What are the core hours for remote employees and what is the home office stipend?",
+      "citation_score": 1.0,
+      "faithfulness_score": 0.4,
+      "overall_score": 0.64,
+      "citations_found": [
+        "HR-POL-002_Remote_and_Hybrid_Work_Policy.txt (Page 1, Section 'General')"
+      ],
+      "model_used": "Resilient Heuristic Fallback"
+    },
+    {
+      "question": "How much does the company match for 401(k) contributions and is it vested immediately?",
+      "citation_score": 1.0,
+      "faithfulness_score": 1.0,
+      "overall_score": 1.0,
+      "citations_found": [
+        "HR-POL-003_Health_Benefits_and_Wellness.txt (Page 1, Section 'General')",
+        "HR-POL-001_Leave_and_Time_Off_Policy.txt (Page 1, Section 'General')"
+      ],
+      "model_used": "Resilient Heuristic Fallback"
+    }
+  ]
+}

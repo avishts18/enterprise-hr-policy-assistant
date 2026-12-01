@@ -1,0 +1,21 @@
+services:
+  hr-assistant:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hr-policy-assistant
+    ports:
+      - "8501:8501"
+    environment:
+      - APP_ENV=production
+      - LLM_PROVIDER=gemini
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - QDRANT_MODE=local
+      - QDRANT_LOCAL_PATH=/app/data/qdrant_db
+      - ENABLE_MODEL_ARMOR=true
+      - ENABLE_SCOPE_GUARDRAIL=true
+      - ENABLE_SEMANTIC_CACHE=true
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
